@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>StyleNest Admin: Publish An Article</title>
+  <meta name="description" content="StyleNest publishing dashboard. Paste an article, check the counts, and generate the article file for the site.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="/">Style<span>Nest</span></a>
+    <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="/">Home</a></nav>
+  </div>
+</header>
+<main>
+  <article class="article">
+    <h1>Publish An Article</h1>
+    <div class="note">
+      <p><strong>Important: download alone is NOT published.</strong> On this static Vercel site, a generated file only becomes live when you save it into <code>posts/</code>, commit it, and push to the <code>main</code> branch, so Vercel auto-deploys it. Then verify the live page yourself before making any pins from it.</p>
+      <p><strong>Image checker note:</strong> real pipeline images must be portrait (height &gt; width) and under 100,000 bytes each as JPGs. This page cannot check a file's byte size from a URL, so check each image yourself before publishing: open it full-frame, check the bottom 35% strip for watermarks, and confirm it is on-topic for its design.</p>
+    </div>
+
+    <form class="form" id="admin-form">
+      <label for="f-title">Article title (with the true count, e.g. “12 … Ideas”)</label>
+      <input id="f-title" type="text" placeholder="12 Women Hairstyles Ideas" required>
+      <p class="meta"><span id="title-count">0</span> / 60 characters — must be under 60.</p>
+
+      <label for="f-category">Category</label>
+      <select id="f-category">
+        <option value="women-hair">Women Hair</option>
+        <option value="hairstyles-women">Hairstyles Women</option>
+        <option value="hairstyles-men">Hairstyles Men</option>
+        <option value="nails">Nails</option>
+        <option value="wedding">Wedding</option>
+      </select>
+
+      <label for="f-keyword">Keyword</label>
+      <input id="f-keyword" type="text" placeholder="women hairstyles ideas" required>
+
+      <label for="f-slug">Slug (kebab-case, no spaces)</label>
+      <input id="f-slug" type="text" placeholder="12-women-hairstyles-ideas" required>
+
+      <label for="f-meta">Meta description</label>
+      <textarea id="f-meta" placeholder="12 women hairstyles ideas with soft waves, sleek buns, braids and claw clip twists for everyday wear."></textarea>
+      <p class="meta"><span id="meta-count">0</span> / 155 characters — must be under 155.</p>
+
+      <label for="f-intro">Intro (2–3 sentences)</label>
+      <textarea id="f-intro" placeholder="A good hairstyle should be pretty in photos but easy enough to wear in real life. Pick one that suits your hair length and face shape."></textarea>
+
+      <label for="f-designs">Designs — one per line: Heading | Image URL | 1–2 sentence description</label>
+      <textarea id="f-designs" rows="8" placeholder="Soft Loose Waves | https://images.unsplash.com/photo-... | Start with heat protectant, curl the mid-lengths loosely."></textarea>
+      <p class="meta"><span id="design-count">0</span> designs. The number in your title must match this count exactly.</p>
+
+      <label for="f-images">Image URLs — one per line (must match the design count)</label>
+      <textarea id="f-images" rows="6" placeholder="https://images.unsplash.com/photo-...?w=800&h=1200&fit=crop&q=80"></textarea>
+      <p class="meta"><span id="image-count">0</span> image URLs. Portrait only, under 100 KB in the real pipeline.</p>
+
+      <label for="f-takeaway">Takeaway (2–3 sentences)</label>
+      <textarea id="f-takeaway" placeholder="Pick one style, not all twelve. Try it for a day, notice what holds and what slips, and adjust the part or the pins."></textarea>
+
+      <label for="f-faqs">FAQs — 7 questions, one per block: Question | Answer (40–60 words each)</label>
+      <textarea id="f-faqs" rows="8" placeholder="What is the easiest hairstyle for everyday wear? | The claw clip French twist, messy top knot and sleek low bun..."></textarea>
+
+      <div id="checks" aria-live="polite"></div>
+      <p>
+        <button class="btn" type="button" id="btn-check">Check Article</button>
+        <button class="btn secondary" type="button" id="btn-generate">Generate Article File</button>
+      </p>
+    </form>
+
+    <h2>Generated Article HTML</h2>
+    <p class="meta">Generated only after every check passes. Save this file as <code>posts/&lt;slug&gt;.html</code>, add the page to <code>sitemap.xml</code>, commit and push to <code>main</code>.</p>
+    <pre class="output" id="output">No file generated yet. Fill in the form and press “Check Article” first.</pre>
+    <p><button class="btn" type="button" id="btn-download" disabled>Download Article File</button></p>
+    <p><a href="/">Back to Home</a></p>
+  </article>
+</main>
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
+  function lines(id) { return $(id).value.split("\n").map(function (x) { return x.trim(); }).filter(Boolean); }
+  function countWords(s) { return s.trim().split(/\s+/).filter(Boolean).length; }
+  function titleCountFrom(title) { var m = title.match(/^\s*(\d+)\b/); return m ? parseInt(m[1], 10) : null; }
+
+  function updateCounts() {
+    $("title-count").textContent = $("f-title").value.length;
+    $("meta-count").textContent = $("f-meta").value.length;
+    $("design-count").textContent = lines("f-designs").length;
+    $("image-count").textContent = lines("f-images").length;
+  }
+  ["f-title", "f-meta", "f-designs", "f-images"].forEach(function (id) {
+    $(id).addEventListener("input", updateCounts);
+  });
+  updateCounts();
+
+  function check() {
+    var errors = [], ok = [];
+    var title = $("f-title").value.trim();
+    var meta = $("f-meta").value.trim();
+    var designs = lines("f-designs");
+    var images = lines("f-images");
+    var faqs = lines("f-faqs");
+    var expected = titleCountFrom(title);
+
+    if (!title) errors.push("Title is missing.");
+    else if (title.length >= 60) errors.push("Title is " + title.length + " characters — it must be under 60.");
+    else ok.push("Title: " + title.length + " characters (under 60).");
+
+    if (!meta) errors.push("Meta description is missing.");
+    else if (meta.length >= 155) errors.push("Meta description is " + meta.length + " characters — it must be under 155.");
+    else ok.push("Meta description: " + meta.length + " characters (under 155).");
+
+    if (designs.length === 0) errors.push("No designs listed.");
+    if (expected === null) errors.push("Title must start with the true count, e.g. “12 … Ideas”.");
+    else if (designs.length !== expected) errors.push("Count mismatch: title says " + expected + " but there are " + designs.length + " design lines. The count must be the true count.");
+    else ok.push("Design count matches the title: " + expected + " designs.");
+
+    if (images.length !== designs.length) errors.push("Image count (" + images.length + ") does not match the design count (" + designs.length + "). One image per design.");
+    else if (images.length > 0) ok.push("Image count matches the design count: " + images.length + " images.");
+
+    designs.forEach(function (line, i) {
+      if (line.split("|").length < 3) errors.push("Design " + (i + 1) + " needs: Heading | Image URL | Description.");
+    });
+    if (faqs.length !== 7) errors.push("FAQs: found " + faqs.length + " blocks, need exactly 7.");
+    faqs.forEach(function (line, i) {
+      var parts = line.split("|");
+      if (parts.length < 2) { errors.push("FAQ " + (i + 1) + " needs: Question | Answer."); return; }
+      var w = countWords(parts[1]);
+      if (w < 40 || w > 60) errors.push("FAQ " + (i + 1) + " answer is " + w + " words — it must be 40–60 words.");
+    });
+    if (faqs.length === 7 && errors.filter(function (e) { return e.indexOf("FAQ") === 0; }).length === 0) ok.push("FAQs: 7 questions, each answer 40–60 words.");
+
+    var box = $("checks");
+    box.innerHTML = "";
+    ok.forEach(function (m) { var d = document.createElement("div"); d.className = "check ok"; d.textContent = "✓ " + m; box.appendChild(d); });
+    errors.forEach(function (m) { var d = document.createElement("div"); d.className = "check bad"; d.textContent = "✗ " + m; box.appendChild(d); });
+    return { errors: errors, designs: designs, images: images, faqs: faqs };
+  }
+
+  $("btn-check").addEventListener("click", check);
+
+  $("btn-generate").addEventListener("click", function () {
+    var result = check();
+    if (result.errors.length) { $("output").textContent = "Fix the checks above first. No file was generated."; $("btn-download").disabled = true; return; }
+    var slug = $("f-slug").value.trim();
+    var category = $("f-category").value;
+    var categoryLabel = $("f-category").selectedOptions[0].textContent;
+    var title = $("f-title").value.trim();
+    var meta = $("f-meta").value.trim();
+    var keyword = $("f-keyword").value.trim();
+    var intro = $("f-intro").value.trim();
+    var takeaway = $("f-takeaway").value.trim();
+    var designsHtml = "", toc = "";
+    result.designs.forEach(function (line, i) {
+      var p = line.split("|").map(function (x) { return x.trim(); });
+      toc += '<li><a href="#design-' + (i + 1) + '">' + esc(p[0]) + '</a></li>';
+      designsHtml += '<section class="design" id="design-' + (i + 1) + '">\n<h2>' + (i + 1) + '. ' + esc(p[0]) + '</h2>\n<img src="' + esc(p[1]) + '" alt="' + esc(p[0] + ' — ' + keyword) + '" loading="lazy">\n<p>' + esc(p[2]) + '</p>\n</section>\n';
+    });
+    var faqHtml = "", faqJson = [];
+    result.faqs.forEach(function (line) {
+      var p = line.split("|").map(function (x) { return x.trim(); });
+      faqHtml += '<details><summary>' + esc(p[0]) + '</summary><p>' + esc(p[1]) + '</p></details>\n';
+      faqJson.push({ "@type": "Question", name: p[0], acceptedAnswer: { "@type": "Answer", text: p[1] } });
+    });
+    var doc = '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8">\n  <meta name="viewport" content="width=device-width, initial-scale=1">\n  <title>' + esc(title) + '</title>\n  <meta name="description" content="' + esc(meta) + '">\n  <link rel="canonical" href="https://fashion.bonneannee2025gif.com/posts/' + esc(slug) + '">\n  <link rel="stylesheet" href="/styles.css">\n  <script type="application/ld+json">\n' + JSON.stringify({ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: faqJson }, null, 2) + '\n  </scr' + 'ipt>\n</head>\n<body>\n<main><article class="article">\n<p class="tag">' + esc(categoryLabel) + '</p>\n<h1>' + esc(title) + '</h1>\n<p>' + esc(intro) + '</p>\n<nav class="toc"><h2>All Ideas</h2><ol>' + toc + '</ol></nav>\n' + designsHtml + '<section class="takeaway"><h2>Takeaway</h2><p>' + esc(takeaway) + '</p></section>\n<section class="faq"><h2>Frequently Asked Questions</h2>\n' + faqHtml + '</section>\n<p><a href="/">Back to Home</a> &middot; <a href="/categories/' + esc(category) + '">More ' + esc(categoryLabel) + '</a></p>\n</article></main>\n<script src="/script.js"></scr' + 'ipt>\n</body>\n</html>\n';
+    $("output").textContent = doc;
+    var btn = $("btn-download");
+    btn.disabled = false;
+    btn.onclick = function () {
+      var blob = new Blob([doc], { type: "text/html" });
+      var a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = slug + ".html";
+      a.click();
+      URL.revokeObjectURL(a.href);
+    };
+  });
+})();
+</script>
+</body>
+</html>
