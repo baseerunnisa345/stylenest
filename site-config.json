@@ -7,7 +7,7 @@
   "GITHUB_REPO_URL": "https://github.com/baseerunnisa345/stylenest",
   "LANGUAGE": "en",
   "AUDIENCE": "Worldwide, mostly US Pinterest traffic",
-  "NICHE": "Fashion \u2014 Women Hair, Hairstyles for Women, Hairstyles for Men, Nails, and Wedding. Numbered idea-list articles for Pinterest traffic, evergreen first.",
+  "NICHE": "Fashion — Women Hair, Hairstyles for Women, Hairstyles for Men, Nails, and Wedding. Numbered idea-list articles for Pinterest traffic, evergreen first.",
   "CLUSTERS": [
     "Women Hair",
     "Hairstyles Women",
@@ -22,14 +22,15 @@
     "GlamHive",
     "FashionAura"
   ],
-  "NAME_SELECTED": "StyleNest \u2014 selected by Elora on 2026-12-06",
-  "PINTEREST_ACCOUNT": "[to be set up for Fashion \u2014 see workspace/fashion-pinterest-setup.md; existing @maunraza18 Home Decor account is signed in in Chrome, rename vs new account is Elora's decision]",
+  "NAME_SELECTED": "StyleNest — selected by Elora on 2026-12-06",
+  "PINTEREST_ACCOUNT": "[to be set up for Fashion — see workspace/fashion-pinterest-setup.md; existing @maunraza18 Home Decor account is signed in in Chrome, rename vs new account is Elora's decision]",
   "CONTACT_EMAIL": "bene6761@gmail.com",
   "ARTICLE_IMAGE_RULES": {
-    "format": "JPG",
+    "format": "WebP (new articles), JPG for earlier sets",
     "max_bytes": 100000,
     "orientation": "portrait only (height > width)",
-    "source": "Instagram or web search, best-of-best \u2014 ChatGPT article images are banned in the real pipeline"
+    "source": "Instagram first, best-of-best - if Instagram cannot supply 25-40 good images, then web search. ChatGPT article images are banned in the real pipeline"
   },
-  "_note": "ONE config place. Change the values here first, then search-replace the same placeholder in sitemap.xml, robots.txt and the HTML meta / canonical / Open Graph URLs. No secrets, passwords or API keys belong in this file \u2014 ever."
+  "_note": "ONE config place. Change the values here first, then search-replace the same placeholder in sitemap.xml, robots.txt and the HTML meta / canonical / Open Graph URLs. No secrets, passwords or API keys belong in this file — ever.",
+  "LAST_UPDATED": "2026-12-06"
 }
