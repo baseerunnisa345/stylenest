@@ -1,0 +1,135 @@
+/* StyleNest — styles.css
+   Static site, no build step. Mobile-first. Change colours in :root only. */
+:root {
+  --bg: #fdfaf6;
+  --surface: #ffffff;
+  --text: #2b2622;
+  --muted: #6b6259;
+  --accent: #8a3b5c;      /* berry rose, fashion accent */
+  --accent-soft: #f9e8ee;
+  --gold: #a67c2e;        /* soft gold, for wedding / glam notes */
+  --border: #e8ddd0;
+  --radius: 14px;
+  --max: 1080px;
+  --shadow: 0 6px 24px rgba(43, 38, 34, 0.08);
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 17px;
+  line-height: 1.65;
+}
+h1, h2, h3, .sans { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+img { max-width: 100%; height: auto; display: block; border-radius: 10px; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 18px; }
+
+/* Header + nav */
+.site-header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 10; }
+.header-inner { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; max-width: var(--max); margin: 0 auto; }
+.brand { font-family: system-ui, sans-serif; font-weight: 800; font-size: 1.25rem; color: var(--text); text-decoration: none; }
+.brand span { color: var(--accent); }
+.nav-toggle { background: var(--accent-soft); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; font-size: 1rem; cursor: pointer; }
+.main-nav { display: none; flex-direction: column; gap: 4px; padding: 0 18px 14px; }
+.main-nav.open { display: flex; }
+.main-nav a { color: var(--text); text-decoration: none; padding: 8px 4px; border-bottom: 1px solid var(--border); }
+.main-nav a:hover { color: var(--accent); }
+@media (min-width: 760px) {
+  .nav-toggle { display: none; }
+  .main-nav { display: flex; flex-direction: row; gap: 22px; padding: 0; }
+  .main-nav a { border-bottom: 0; }
+}
+
+/* Hero */
+.hero { background: var(--accent-soft); padding: 44px 0 36px; text-align: center; }
+.hero h1 { font-size: 2rem; line-height: 1.2; margin: 0 0 10px; }
+.hero p { color: var(--muted); max-width: 640px; margin: 0 auto 18px; }
+.pill { display: inline-block; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 6px 14px; font-family: system-ui, sans-serif; font-size: 0.85rem; margin-bottom: 14px; }
+.search-box { max-width: 480px; margin: 0 auto; display: flex; gap: 8px; }
+.search-box input { flex: 1; padding: 12px 14px; border: 1px solid var(--border); border-radius: 10px; font-size: 1rem; }
+.search-box button { padding: 12px 18px; border: 0; border-radius: 10px; background: var(--accent); color: #fff; font-size: 1rem; cursor: pointer; }
+
+/* Grids and cards */
+section { padding: 34px 0; }
+.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.grid { display: grid; grid-template-columns: 1fr; gap: 18px; margin-top: 18px; }
+@media (min-width: 640px) { .grid { grid-template-columns: 1fr 1fr; } }
+@media (min-width: 960px) { .grid { grid-template-columns: 1fr 1fr 1fr; } }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); }
+.card img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border-radius: 0; }
+.card-body { padding: 16px; }
+.card-body h3 { margin: 0 0 6px; font-size: 1.1rem; line-height: 1.35; }
+.card-body h3 a { color: var(--text); text-decoration: none; }
+.card-body h3 a:hover { color: var(--accent); }
+.card-body p { color: var(--muted); font-size: 0.95rem; margin: 0 0 10px; }
+.tag { font-family: system-ui, sans-serif; font-size: 0.8rem; color: var(--gold); font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; }
+.filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 16px; }
+.filter-btn { border: 1px solid var(--border); background: var(--surface); border-radius: 999px; padding: 8px 14px; cursor: pointer; font-size: 0.9rem; }
+.filter-btn.active, .filter-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+.hidden { display: none !important; }
+
+/* Article pages */
+.article-hero img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+@media (min-width: 760px) { .article-hero img { aspect-ratio: 16 / 9; } }
+.article { max-width: 760px; margin: 0 auto; padding: 28px 18px 40px; }
+.article h1 { font-size: 1.9rem; line-height: 1.25; }
+.meta { color: var(--muted); font-family: system-ui, sans-serif; font-size: 0.9rem; }
+.design { margin: 34px 0; }
+.design img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; }
+.design h2 { font-size: 1.35rem; margin: 14px 0 6px; }
+.sample-note, .note { background: #fff8e6; border: 1px solid #e8c97a; border-radius: 10px; padding: 14px 16px; }
+.takeaway { background: var(--accent-soft); border-radius: var(--radius); padding: 20px; margin: 34px 0; }
+.faq details { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; margin: 10px 0; }
+.faq summary { cursor: pointer; font-weight: 700; font-family: system-ui, sans-serif; }
+.toc { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; }
+.toc ol { columns: 2; }
+@media (max-width: 640px) { .toc ol { columns: 1; } }
+
+/* Admin form */
+.form { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px; }
+.form label { display: block; font-family: system-ui, sans-serif; font-weight: 700; margin: 16px 0 6px; }
+.form input, .form select, .form textarea { width: 100%; padding: 11px 12px; border: 1px solid var(--border); border-radius: 8px; font-size: 1rem; font-family: system-ui, sans-serif; }
+.form textarea { min-height: 110px; }
+.btn { display: inline-block; background: var(--accent); color: #fff; border: 0; border-radius: 10px; padding: 12px 20px; font-size: 1rem; cursor: pointer; text-decoration: none; }
+.btn.secondary { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+.check { padding: 12px 14px; border-radius: 8px; margin: 10px 0; font-family: system-ui, sans-serif; }
+.check.ok { background: #e6f2e6; }
+.check.bad { background: #fbe3e3; }
+pre.output { background: #222; color: #eee; padding: 16px; border-radius: 10px; overflow: auto; max-height: 420px; font-size: 0.85rem; }
+
+.site-footer { background: #2b2622; color: #e8ddd0; padding: 34px 0; margin-top: 20px; }
+.site-footer a { color: #f0e6d8; }
+.site-footer p { max-width: 720px; }
+
+/* Fashion upgrade — design patterns from the best Pinterest hair, beauty and
+   wedding blogs: quick list at the top of an article, one portrait photo per
+   idea, short practical paragraphs, "best for" notes, sticky category nav,
+   round topic chips, count badges, and related-article grids. */
+:root {
+  --diy: #8a3b5c;        /* berry rose, used for glam badges */
+  --diy-soft: #f9e8ee;
+}
+.cat-nav { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 57px; z-index: 9; }
+.cat-nav-inner { display: flex; gap: 4px; overflow-x: auto; padding: 8px 18px; scrollbar-width: none; }
+.cat-nav-inner::-webkit-scrollbar { display: none; }
+.cat-nav a { flex: 0 0 auto; color: var(--text); text-decoration: none; font-family: system-ui, sans-serif; font-size: 0.9rem; padding: 8px 12px; border-radius: 999px; }
+.cat-nav a:hover { background: var(--accent-soft); }
+.cat-nav a.diy-link { background: var(--diy-soft); color: var(--diy); font-weight: 700; }
+.chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
+.chip { display: inline-block; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; color: var(--text); text-decoration: none; font-family: system-ui, sans-serif; font-size: 0.95rem; }
+.chip:hover { background: var(--diy-soft); border-color: var(--diy); color: var(--diy); }
+.count-badge { display: inline-block; background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 4px 10px; font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 700; }
+.diy-badge { display: inline-block; background: var(--diy-soft); color: var(--diy); border-radius: 999px; padding: 4px 10px; font-family: system-ui, sans-serif; font-size: 0.8rem; font-weight: 700; }
+.section-alt { background: var(--diy-soft); }
+.card { transition: transform 0.15s ease, box-shadow 0.15s ease; }
+.card:hover { transform: translateY(-3px); }
+.related { margin-top: 40px; }
+.related h2 { font-size: 1.4rem; }
+@media (min-width: 760px) {
+  .hero h1 { font-size: 2.4rem; }
+  .cat-nav { top: 58px; }
+}
