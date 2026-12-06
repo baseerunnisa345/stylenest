@@ -32,5 +32,6 @@
     "source": "Instagram first, best-of-best - if Instagram cannot supply 25-40 good images, then web search. ChatGPT article images are banned in the real pipeline"
   },
   "_note": "ONE config place. Change the values here first, then search-replace the same placeholder in sitemap.xml, robots.txt and the HTML meta / canonical / Open Graph URLs. No secrets, passwords or API keys belong in this file — ever.",
-  "LAST_UPDATED": "2026-12-06"
+  "LAST_UPDATED": "2026-12-06",
+  "ARTICLE_DESIGN_RULE": "25-40 designs per article (Elora, 2026-12-06) - no 12-design articles; design count = images found (25-40 best)"
 }
