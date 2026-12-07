@@ -113,12 +113,6 @@ pre.output { background: #222; color: #eee; padding: 16px; border-radius: 10px; 
   --diy: #8a3b5c;        /* berry rose, used for glam badges */
   --diy-soft: #f9e8ee;
 }
-.cat-nav { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 57px; z-index: 9; }
-.cat-nav-inner { display: flex; gap: 4px; overflow-x: auto; padding: 8px 18px; scrollbar-width: none; }
-.cat-nav-inner::-webkit-scrollbar { display: none; }
-.cat-nav a { flex: 0 0 auto; color: var(--text); text-decoration: none; font-family: system-ui, sans-serif; font-size: 0.9rem; padding: 8px 12px; border-radius: 999px; }
-.cat-nav a:hover { background: var(--accent-soft); }
-.cat-nav a.diy-link { background: var(--diy-soft); color: var(--diy); font-weight: 700; }
 .chip-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 16px 0; }
 .chip { display: inline-block; background: var(--surface); border: 1px solid var(--border); border-radius: 999px; padding: 10px 16px; color: var(--text); text-decoration: none; font-family: system-ui, sans-serif; font-size: 0.95rem; }
 .chip:hover { background: var(--diy-soft); border-color: var(--diy); color: var(--diy); }
@@ -131,7 +125,6 @@ pre.output { background: #222; color: #eee; padding: 16px; border-radius: 10px; 
 .related h2 { font-size: 1.4rem; }
 @media (min-width: 760px) {
   .hero h1 { font-size: 2.4rem; }
-  .cat-nav { top: 58px; }
 }
 
 /* Top-notch header + footer — StyleNest polish, 6 Dec 2026.
